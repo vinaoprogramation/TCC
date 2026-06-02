@@ -13,52 +13,13 @@ import Login from "./src/Telas/Login";
 import Modelos from "./src/Telas/Modelos";
 import Perfil from "./src/Telas/Perfil";
 
-import { API } from "./servidor/api";
+import funcoes from "./servicos/funcoes";
+
 
 const Stack = createNativeStackNavigator();
 
 
 export default function App() {
-
-
-  const [impressoes, setImpressoes] = useState([])
-
-  async function carregarImpressoes() {
-    const resposta = await fetch(API);
-    const dados = await resposta.json();
-    setImpressoes(dados)
-  }
-
-  async function adicionarImpressoes(novaImpressao) {
-    console.log(novaImpressao);
-    await fetch(API, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(novaImpressao)
-    });
-
-    carregarImpressoes();
-
-  }
-
-
-  async function deletarImpressoes(id) {
-
-    await fetch(`${API}/${id}`, {
-      method: "DELETE"
-    });
-    carregarImpressoes();
-  }
-
-
-  useEffect(() => {
-    carregarImpressoes();
-  }, []);
-
-
-
   return (
     <NavigationContainer>
       <Stack.Navigator
@@ -77,11 +38,7 @@ export default function App() {
 
             <Modelos
 
-              {...props}
-              impressoes={impressoes}
-              carregarImpressoes={carregarImpressoes}
-              deletarImpressoes={deletarImpressoes}
-              adicionarImpressoes={adicionarImpressoes}
+              {...funcoes}
             />
           )}
         </Stack.Screen>
