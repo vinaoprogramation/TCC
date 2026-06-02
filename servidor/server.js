@@ -119,7 +119,7 @@ app.post('/impressao', (req, res) => {
       return res.status(500).json(erro);
     }
 
-    res.send("Imrpessão adicionada ✅");
+    res.send("Impressão adicionada ✅");
   });
 
 });

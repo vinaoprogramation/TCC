@@ -12,6 +12,7 @@ import HomeScreen from "./src/Telas/HomeScreen";
 import Login from "./src/Telas/Login";
 import Modelos from "./src/Telas/Modelos";
 import Perfil from "./src/Telas/Perfil";
+import Detalhes from "./src/Telas/Componentes/Modelos/Detalhes";
 
 import funcoes from "./servicos/funcoes";
 
@@ -28,6 +29,11 @@ export default function App() {
         <Stack.Screen
           component={HomeScreen} name="HomeScreen"
         />
+
+        <Stack.Screen
+          component={Detalhes} name="Detalhes"
+        />
+
         <Stack.Screen
           component={Login} name="Login"
         />
@@ -37,7 +43,7 @@ export default function App() {
           {(props) => (
 
             <Modelos
-
+              {...props}
               {...funcoes}
             />
           )}

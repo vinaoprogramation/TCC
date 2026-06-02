@@ -2,11 +2,16 @@ import React from "react";
 
 import { Text, TouchableOpacity, StyleSheet } from "react-native";
 
+import Detalhes from "./Detalhes";
 
 
-export default function ImpressaoCard({item}){
+export default function ImpressaoCard({item, navigation}){
   return(
-    <TouchableOpacity style={estilos.card}>
+    <TouchableOpacity style={estilos.card}
+    onPress={() => {
+      navigation.navigate('Detalhes', {item})
+    }}
+    >
               <Text>Nome:{item.nome}</Text>
               <Text>Altura:{item.altura}</Text>
               <Text>Largura:{item.largura}</Text>
