@@ -107,19 +107,22 @@ app.get('/login/:id', (req, res) => {
 /* impressões*/
 app.post('/impressao', (req, res) => {
 
-  const { id, nome, altura, largura, cores, forma } = req.body;
+  const { nome, altura, largura, cores, forma } = req.body;
 
   const sql = `
-    INSERT INTO impressao (id, nome, altura, largura, cores, forma)
-    VALUES (?, ?, ?, ?, ?, ?)
+    INSERT INTO impressao (nome, altura, largura, cores, forma)
+    VALUES (?, ?, ?, ?, ?)
   `;
 
-  conexao.query(sql, [id, nome, altura, largura, cores, forma], (erro) => {
+  conexao.query(sql, [nome, altura, largura, cores, forma], (erro) => {
     if (erro) {
       return res.status(500).json(erro);
     }
 
-    res.send("Impressão adicionada ✅");
+    res.json({
+      message: "Impressão adicionada",
+      sucesso: true
+    });
   });
 
 });
@@ -132,19 +135,22 @@ app.post('/impressao', (req, res) => {
 /* login*/
 app.post('/login', (req, res) => {
 
-  const { id, email, senha } = req.body;
+  const { email, senha } = req.body;
 
   const sql = `
-    INSERT INTO login (id, email, senha)
-    VALUES (?, ?, ?)
+    INSERT INTO login (email, senha)
+    VALUES (?, ?)
   `;
 
-  conexao.query(sql, [id, email, senha], (erro) => {
+  conexao.query(sql, [email, senha], (erro) => {
     if (erro) {
       return res.status(500).json(erro);
     }
 
-    res.send("Login adicionado ✅");
+    res.json({
+      message: "Login adicionada",
+      sucesso: true
+    });
   });
 
 });
@@ -269,6 +275,6 @@ app.delete('/login/:id', (req, res) => {
 /* =========================
   SERVER
 ========================= */
-app.listen(3000,"0.0.0.0", () => {
+app.listen(3000, "0.0.0.0", () => {
   console.log("Servidor rodando em http://localhost:3000");
 });

@@ -2,14 +2,22 @@ import React from "react";
 
 import { View, StyleSheet, Text, ScrollView, TouchableOpacity } from "react-native";
 
+import Excluir from "../../Componentes/Modelos/Excluir"
+
+
 export default function Detalhes({route, navigation}){
     const {item} = route.params
+    const id = item.id
     return(
         <ScrollView style={estilos.view}>
             <View style={estilos.div}>
                 <Text style={estilos.texto}>{item.nome}</Text>
                 <Text style={estilos.texto}>{item.cores}</Text>
                 <Text style={estilos.texto}>{item.forma}</Text>
+                <Excluir
+                      id={id}
+                      navigation={navigation}
+                />  
             </View>
 
             <TouchableOpacity

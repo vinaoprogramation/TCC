@@ -1,25 +1,24 @@
 import React, { useEffect, useState } from "react";
 import ListaImpressoes from "./Componentes/Modelos/ListaImpressoes";
+import useImpressaoStore from "../store/useImpressaoStore";
 
-import { ScrollView } from "react-native";
+export default function Modelos({ navigation }) {
+    const impressoes = useImpressaoStore((state) => state.impressoes);
+    const carregarImpressoes = useImpressaoStore((state) => state.carregarImpressoes);
+    const logins = useImpressaoStore((state) => state.logins);
+    const carregarLogins = useImpressaoStore((state) => state.carregarLogins);
 
-export default function Modelos({carregarImpressoes, carregarLogins, adicionarImpressoes, deletarImpressoes, navigation}){
-    const [impressoes, setImpressoes] = useState([])
-    const [logins, setLogins] = useState([])
 
     useEffect(() => {
-        carregarImpressoes(setImpressoes);
-        carregarLogins(setLogins);
-    }, []);
+        carregarImpressoes();
+        carregarLogins();
+    }, [carregarImpressoes, carregarLogins]);
 
-    return<>
-        <ListaImpressoes 
-        impressoes={impressoes}
-        logins={logins}
-        adicionarImpressoes={adicionarImpressoes}
-        deletarImpressoes={deletarImpressoes}
-        setImpressoes={setImpressoes}
-        navigation={navigation}
+    return <>
+        <ListaImpressoes
+            impressoes={impressoes}
+            logins={logins}
+            navigation={navigation}
         />
     </>
 }

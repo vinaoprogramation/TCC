@@ -2,7 +2,7 @@ import React from "react";
 import { Text, TouchableOpacity, StyleSheet, ScrollView } from "react-native";
 
 export default function HomeScreen({ navigation }) {
-    return (
+    return ( 
         <ScrollView>
             <Text style={{marginTop: 30, fontSize: 30, textAlign: 'center', marginBottom: 10}}>
                 3DI School

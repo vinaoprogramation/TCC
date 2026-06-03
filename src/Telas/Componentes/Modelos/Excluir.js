@@ -2,10 +2,18 @@ import React from "react";
 
 import { Text,  StyleSheet, View, TouchableOpacity, TextInput, Alert } from "react-native";
 
+import useImpressaoStore from "../../../store/useImpressaoStore";
 
-export default function Excluir({deletarImpressoes}){
+export default function Excluir({id, navigation}){
+  const deletarImpressoes = useImpressaoStore((state) => state.deletarImpressoes);
     return (
-          <TouchableOpacity style={estilos.botaoAdicionar} onPress={deletarImpressoes}>
+          <TouchableOpacity style={estilos.botaoAdicionar} 
+          onPress={() => {
+            deletarImpressoes(id),
+            navigation.navigate('Modelos')
+          }
+          }
+            >
             <Text style={estilos.textoBotao}>Excluir</Text>
           </TouchableOpacity>
       );

@@ -3,27 +3,22 @@ import { FlatList, Text, View, TouchableOpacity, StyleSheet, Dimensions } from "
 
 
 import Adicionar from "./Adicionar";
-import Excluir from "./Excluir";
 import ImpressaoCard from "./ImpressaoCard";
 
 
 const width = Dimensions.get('screen').width
 const height = Dimensions.get('screen').height
 
-export default function ListaImpressoes({ impressoes, logins, adicionarImpressoes, deletarImpressoes, navigation, setImpressoes }) {
+export default function ListaImpressoes({ impressoes, logins, navigation }) {
+
   
   const rodape = () => (
     <View>
       <Text style={estilos.texto}>{JSON.stringify(logins)}</Text>
       
-      <Adicionar 
-        adicionarImpressoes={adicionarImpressoes} 
-        setImpressoes={setImpressoes} 
-      />
+      <Adicionar />
 
-      <Excluir
-      deletarImpressoes={deletarImpressoes}
-      />
+      
       
       <TouchableOpacity style={estilos.botao} onPress={() => navigation.navigate('HomeScreen')}>
         <Text style={estilos.texto}>Voltar</Text>
@@ -36,13 +31,15 @@ export default function ListaImpressoes({ impressoes, logins, adicionarImpressoe
       <FlatList
         style={estilos.lista}
         data={impressoes}
-        keyExtractor={(item) => item.id.toString()}
+        keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <ImpressaoCard item={item} navigation={navigation} />
+          <ImpressaoCard 
+          item={item} 
+          navigation={navigation} 
+          />
         )}
         ListFooterComponent={rodape}
       />
-
 
     </View>
 

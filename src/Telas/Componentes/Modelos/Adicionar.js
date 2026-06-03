@@ -1,7 +1,10 @@
 import React, { useState } from "react";
 import { Text, StyleSheet, View, TouchableOpacity, TextInput, Alert } from "react-native";
 
-export default function Adicionar({ adicionarImpressoes, setImpressoes }) {
+import useImpressaoStore from "../../../store/useImpressaoStore";
+
+export default function Adicionar() {
+  const adicionarImpressoes = useImpressaoStore((state) => state.adicionarImpressoes);
   const [nome, setNome] = useState("");
   const [altura, setAltura] = useState("");
   const [largura, setLargura] = useState("");
@@ -23,7 +26,7 @@ export default function Adicionar({ adicionarImpressoes, setImpressoes }) {
     };
 
     // Passa o objeto e o atualizador de estado que a API precisa
-    adicionarImpressoes(impressaoNova, setImpressoes);
+    adicionarImpressoes(impressaoNova);
 
     setNome("");
     setAltura("");
