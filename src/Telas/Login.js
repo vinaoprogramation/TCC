@@ -1,19 +1,10 @@
 import React from "react";
 import { Text, TouchableOpacity, StyleSheet, ScrollView } from "react-native";
+import Entrada from "./Componentes/Login/Entrada";
 
-export default function Login({ navigation, route }) {
+export default function Login() {
     return (
-        <ScrollView>
-            <Text style={estilos.texto}>Login</Text>
-            <TouchableOpacity style={estilos.botao}
-                onPress={() => {
-                    navigation.navigate('HomeScreen')
-                }}
-            >
-                <Text style={estilos.texto}>Voltar</Text>
-            </TouchableOpacity>
-        </ScrollView>
-
+        <Entrada/>
     )
 }
 

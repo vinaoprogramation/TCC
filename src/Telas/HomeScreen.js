@@ -1,7 +1,8 @@
 import React from "react";
 import { Text, TouchableOpacity, StyleSheet, ScrollView } from "react-native";
 
-export default function HomeScreen({ navigation }) {
+export default function HomeScreen({ navigation, route }) {
+    const {login} = route.params
     return ( 
         <ScrollView>
             <Text style={{marginTop: 30, fontSize: 30, textAlign: 'center', marginBottom: 10}}>
@@ -28,6 +29,10 @@ export default function HomeScreen({ navigation }) {
                     navigation.navigate('Perfil')
                 }}
             >
+
+                <Text>
+                    {login}
+                </Text>
                 <Text style={estilos.texto}>Meu perfil</Text>
             </TouchableOpacity>
         </ScrollView>

@@ -25,6 +25,11 @@ export default function App() {
       <Stack.Navigator
         screenOptions={{ headerShown: false }}
       >
+
+        <Stack.Screen
+          component={Login} name="Login"
+        />
+
         <Stack.Screen
           component={HomeScreen} name="HomeScreen"
         />
@@ -33,9 +38,7 @@ export default function App() {
           component={Detalhes} name="Detalhes"
         />
 
-        <Stack.Screen
-          component={Login} name="Login"
-        />
+        
 
 
         <Stack.Screen 

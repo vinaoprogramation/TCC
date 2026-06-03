@@ -13,9 +13,7 @@ export default function ListaImpressoes({ impressoes, logins, navigation }) {
 
   
   const rodape = () => (
-    <View>
-      <Text style={estilos.texto}>{JSON.stringify(logins)}</Text>
-      
+    <View>      
       <Adicionar />
 
       
@@ -31,7 +29,7 @@ export default function ListaImpressoes({ impressoes, logins, navigation }) {
       <FlatList
         style={estilos.lista}
         data={impressoes}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => (
           <ImpressaoCard 
           item={item} 

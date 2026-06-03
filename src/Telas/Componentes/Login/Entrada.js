@@ -1,11 +1,13 @@
 import React from "react";
 import { View, Text, TextInput, StyleSheet, TouchableOpacity } from "react-native";
-
+import { useState } from "react";
 
 
 export default function Entrada() {
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
+
+ 
 
   const tratamentoDeDados = () => {
     if (!email.trim() || !senha.trim()) {
@@ -42,7 +44,10 @@ export default function Entrada() {
         style={estilos.input} />
 
       <TouchableOpacity
-        onPress={tratamentoDeDados}
+        onPress={() => {
+          tratamentoDeDados(),
+          navigation.navigate('HomeScreen', {loginNovo})
+        }}
         style={estilos.botaoAdicionar}
       >
         <Text>Registrar</Text>

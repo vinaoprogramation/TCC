@@ -114,14 +114,14 @@ app.post('/impressao', (req, res) => {
     VALUES (?, ?, ?, ?, ?)
   `;
 
-  conexao.query(sql, [nome, altura, largura, cores, forma], (erro) => {
+  conexao.query(sql, [nome, altura, largura, cores, forma], (erro, resultado) => {
     if (erro) {
       return res.status(500).json(erro);
     }
 
     res.json({
-      message: "Impressão adicionada",
-      sucesso: true
+      id: resultado.insertId, 
+      nome, altura, largura, cores, forma
     });
   });
 
@@ -142,14 +142,14 @@ app.post('/login', (req, res) => {
     VALUES (?, ?)
   `;
 
-  conexao.query(sql, [email, senha], (erro) => {
+  conexao.query(sql, [email, senha], (erro, resultado) => {
     if (erro) {
       return res.status(500).json(erro);
     }
 
     res.json({
-      message: "Login adicionada",
-      sucesso: true
+      id: resultado.insertId, 
+      email, senha
     });
   });
 
