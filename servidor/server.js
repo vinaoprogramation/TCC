@@ -1,5 +1,7 @@
 const express = require('express');
 const cors = require('cors');
+const bcrypt = require('bcrypt');
+
 const app = express();
 
 const conexao = require('./db');
@@ -107,54 +109,25 @@ app.get('/login/:id', (req, res) => {
 /* impressões*/
 app.post('/impressao', (req, res) => {
 
-  const { nome, altura, largura, cores, forma } = req.body;
+  const { nome, cores, materiais, imagem, altura, largura,  } = req.body;
 
   const sql = `
-    INSERT INTO impressao (nome, altura, largura, cores, forma)
-    VALUES (?, ?, ?, ?, ?)
+    INSERT INTO impressao (nome, cores, materiais, imagem, altura, largura, )
+    VALUES (?, ?, ?, ?, ?, ?)
   `;
 
-  conexao.query(sql, [nome, altura, largura, cores, forma], (erro, resultado) => {
+  conexao.query(sql, [nome, cores, materiais, imagem, altura, largura,], (erro, resultado) => {
     if (erro) {
       return res.status(500).json(erro);
     }
 
     res.json({
       id: resultado.insertId, 
-      nome, altura, largura, cores, forma
+      nome, cores, materiais, imagem, altura, largura,
     });
   });
 
 });
-
-
-
-
-
-
-/* login*/
-app.post('/login', (req, res) => {
-
-  const { email, senha } = req.body;
-
-  const sql = `
-    INSERT INTO login (email, senha)
-    VALUES (?, ?)
-  `;
-
-  conexao.query(sql, [email, senha], (erro, resultado) => {
-    if (erro) {
-      return res.status(500).json(erro);
-    }
-
-    res.json({
-      id: resultado.insertId, 
-      email, senha
-    });
-  });
-
-});
-
 
 
 
@@ -265,6 +238,76 @@ app.delete('/login/:id', (req, res) => {
   });
 
 });
+
+
+
+// Método de cadastro de login do usuário
+app.post("/auth/cadastro", async (req, res) => {
+  const { email, senha } = req.body;
+
+  try {
+    const senhaCriptografada = await bcrypt.hash(senha, 10);
+
+    const sql = "INSERT INTO login (email, senha) VALUES (?, ?)";
+    conexao.query(sql, [email, senhaCriptografada], (err) => {
+      if (err) {
+        return res.status(500).json({ erro: "Erro ao cadastrar usuário." });
+      }
+
+      return res.status(201).json({ mensagem: "Usuário cadastrado com sucesso." });
+    });
+  } catch (error) {
+    return res.status(500).json({ erro: "Erro inesperado." });
+  }
+});
+
+
+
+
+
+
+
+// Método de autenticação de login do usuário
+app.post("/auth/login", async (req, res) => {
+  const { email, senha } = req.body;
+
+  if (!email || !senha) {
+    return res.status(400).json({ erro: "Email e senha são obrigatórios." });
+  }
+
+  try {
+    const sql = "SELECT * FROM login WHERE email = ?";
+    conexao.query(sql, [email], async (err, resultados) => {
+      if (err) {
+        return res.status(500).json({ erro: "Erro no banco de dados." });
+      }
+
+      if (resultados.length === 0) {
+        return res.status(401).json({ erro: "Usuário não encontrado." });
+      }
+
+      const usuario = resultados[0];
+
+      const senhaCorreta = await bcrypt.compare(senha, usuario.senha);
+
+      if (!senhaCorreta) {
+        return res.status(401).json({ erro: "Senha inválida." });
+      }
+
+      return res.status(200).json({
+        mensagem: "Login realizado com sucesso.",
+        usuario: {
+          id: usuario.id,
+          email: usuario.email,
+        },
+      });
+    });
+  } catch (error) {
+    return res.status(500).json({ erro: "Erro inesperado no servidor." });
+  }
+});
+
+
 
 
 

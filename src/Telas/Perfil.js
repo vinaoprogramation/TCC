@@ -1,10 +1,19 @@
 import React from "react";
-import { Text, TouchableOpacity, StyleSheet, ScrollView } from "react-native";
+import { Text, TouchableOpacity, StyleSheet, ScrollView, View } from "react-native";
 
-export default function Perfil({ navigation, route }) {
+
+import useImpressaoStore from "../store/useImpressaoStore";
+
+export default function Perfil({ navigation }) {
+    const usuario = useImpressaoStore((state) => state.usuario)
+
     return (
         <ScrollView>
-            <Text style={estilos.texto}>Meu Perfil</Text>
+            <Text style={estilos.titulo}>Meu Perfil</Text>
+            <View style={estilos.perfil}>
+                <Text style={estilos.texto}>{usuario.email}</Text>
+                <Text style={estilos.texto}>{usuario.id}</Text>
+            </View>
             <TouchableOpacity style={estilos.botao}
                 onPress={() => {
                     navigation.navigate('HomeScreen')
@@ -31,6 +40,16 @@ const estilos = StyleSheet.create({
         fontSize: 25,
         fontWeight: 'bold',
         textAlign: 'center',
-        color: 'black'
+        color: 'black',
+    },
+    titulo: {
+        fontSize: 25,
+        fontWeight: 'bold',
+        textAlign: 'center',
+        color: 'black',
+        marginTop: 100
+    },
+    perfil:{
+        backgroundColor: "#d8b26b"
     }
 })

@@ -12,8 +12,6 @@ export default function Detalhes({route, navigation}){
         <ScrollView style={estilos.view}>
             <View style={estilos.div}>
                 <Text style={estilos.texto}>{item.nome}</Text>
-                <Text style={estilos.texto}>{item.cores}</Text>
-                <Text style={estilos.texto}>{item.forma}</Text>
                 <Excluir
                       id={id}
                       navigation={navigation}

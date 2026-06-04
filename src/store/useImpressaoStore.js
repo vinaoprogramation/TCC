@@ -6,6 +6,8 @@ const useImpressaoStore = create((set, get) => ({
   //Declarações do STATE
   impressoes: [],
   logins: [],
+  usuario: null,
+  logado: false,
 
   //Impressoes
   carregarImpressoes: async () => {
@@ -72,28 +74,6 @@ const useImpressaoStore = create((set, get) => ({
   },
 
 
-  adicionarLogins: async (novo) => {
-    const resposta = await fetch(`${API}/login`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(novo)
-    });
-
-    if (!resposta.ok) {
-      console.log("Erro na requisição");
-      return;
-    }
-    
-    const criado = await resposta.json();
-
-    set((state) => ({
-      logins: [...state.logins, criado]
-    }))
-  },
-
-
   deletarLogins: async (id) => {
     const resposta = await fetch(`${API}/login/${id}`, {
       method: "DELETE"
@@ -107,8 +87,70 @@ const useImpressaoStore = create((set, get) => ({
       logins: state.logins.filter(i => i.id !== id)
     }))
 
+  },
+
+  // Autenticação de Login
+  fazerLogin: async (email, senha) => {
+    try {
+      const resposta = await fetch(`${API}/auth/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          senha,
+        }),
+      });
+
+      const dados = await resposta.json();
+
+      if (!resposta.ok) {
+        alert(dados.erro);
+        return;
+      }
+      console.log("Usuário logado:", dados.usuario);
+      set({
+        usuario: dados.usuario,
+        logado: true
+      })
+
+    } catch (error) {
+      alert("Erro na conexão com o servidor.");
+    }
+  },
+
+
+  //Cadastro de Login
+  cadastrarUsuario: async (email, senha) => {
+    try {
+      const resposta = await fetch(`${API}/auth/cadastro`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          senha,
+        }),
+      });
+
+      const dados = await resposta.json();
+
+      if (!resposta.ok) {
+        alert(dados.erro);
+        return;
+      }
+
+    } catch (error) {
+      alert("Erro ao conectar com o servidor.");
+    }
   }
+
 })
 )
+
+
+
 
 export default useImpressaoStore;

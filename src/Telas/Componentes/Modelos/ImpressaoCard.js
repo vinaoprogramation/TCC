@@ -1,6 +1,6 @@
 import React from "react";
 
-import { Text, TouchableOpacity, StyleSheet } from "react-native";
+import { Text, TouchableOpacity, StyleSheet, Image } from "react-native";
 
 import Detalhes from "./Detalhes";
 
@@ -12,11 +12,11 @@ export default function ImpressaoCard({item, navigation}){
       navigation.navigate('Detalhes', {item})
     }}
     >
-              <Text>Nome:{item.nome}</Text>
-              <Text>Altura:{item.altura}</Text>
-              <Text>Largura:{item.largura}</Text>
-              <Text>Cores:{item.cores}</Text>
-              <Text>Forma:{item.forma}</Text>
+      <Image 
+      source={item.imagem} 
+      resizeMode="cover"
+      style={estilos.imagem}
+      />
     </TouchableOpacity>
   )
   
@@ -39,9 +39,8 @@ const estilos = StyleSheet.create({
     paddingVertical: 40,
     borderRadius: 5
   },
-  texto:{
-    fontSize: 15,
-    color: 'black',
-    textAlign: 'center',
+  imagem:{
+    width: 'auto',
+    height: 'auto'
   }
 })

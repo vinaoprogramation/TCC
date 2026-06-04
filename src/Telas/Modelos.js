@@ -2,11 +2,12 @@ import React, { useEffect, useState } from "react";
 import ListaImpressoes from "./Componentes/Modelos/ListaImpressoes";
 import useImpressaoStore from "../store/useImpressaoStore";
 
-export default function Modelos({ navigation }) {
+export default function Modelos({ navigation, route }) {
     const impressoes = useImpressaoStore((state) => state.impressoes);
     const carregarImpressoes = useImpressaoStore((state) => state.carregarImpressoes);
     const logins = useImpressaoStore((state) => state.logins);
     const carregarLogins = useImpressaoStore((state) => state.carregarLogins);
+
 
 
     useEffect(() => {
