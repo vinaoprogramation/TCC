@@ -5,12 +5,13 @@ import useImpressaoStore from "../../../store/useImpressaoStore";
 
 export default function Adicionar() {
   const adicionarImpressoes = useImpressaoStore((state) => state.adicionarImpressoes);
+
   const [nome, setNome] = useState("");
-  const [altura, setAltura] = useState("");
-  const [largura, setLargura] = useState("");
   const [cores, setCores] = useState("");
   const [materiais, setMateriais] = useState("");
   const [imagem, setImagem] = useState("")
+  const [altura, setAltura] = useState("");
+  const [largura, setLargura] = useState("");
 
   const lidarComEnvio = () => {
     if (!nome.trim()  || !cores.trim() || !materiais.trim() || !imagem.trim() || !altura.trim() || !largura.trim()) {
@@ -34,7 +35,6 @@ export default function Adicionar() {
     setCores("");
     setMateriais("");
     setImagem("");
-
     setAltura("");
     setLargura("");
     

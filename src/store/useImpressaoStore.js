@@ -6,8 +6,11 @@ const useImpressaoStore = create((set, get) => ({
   //Declarações do STATE
   impressoes: [],
   logins: [],
+  login: null,
   usuario: null,
   logado: false,
+  registrado: false,
+  cadastrado: false,
 
   //Impressoes
   carregarImpressoes: async () => {
@@ -34,6 +37,8 @@ const useImpressaoStore = create((set, get) => ({
 
     if (!resposta.ok) {
       console.log("Erro na requisição");
+      const erroDetalhes = await resposta.text();
+      console.log("Erro na requisição. Status:", resposta.status, "Detalhes:", erroDetalhes);
       return;
     }
 
@@ -42,6 +47,9 @@ const useImpressaoStore = create((set, get) => ({
     set((state) => ({
       impressoes: [...state.impressoes, criado]
     }))
+  },
+  catch(erro) {
+    console.log("Erro de conexão com o servidor:", erro);
   },
 
   deletarImpressoes: async (id) => {
@@ -109,10 +117,13 @@ const useImpressaoStore = create((set, get) => ({
         alert(dados.erro);
         return;
       }
-      console.log("Usuário logado:", dados.usuario);
+
+      console.log("Usuário logado:", dados.login);
+
+
       set({
-        usuario: dados.usuario,
-        logado: true
+        logado: true,
+        login: dados.login,
       })
 
     } catch (error) {
@@ -122,7 +133,7 @@ const useImpressaoStore = create((set, get) => ({
 
 
   //Cadastro de Login
-  cadastrarUsuario: async (email, senha) => {
+  cadastrarLogin: async (email, senha) => {
     try {
       const resposta = await fetch(`${API}/auth/cadastro`, {
         method: "POST",
@@ -142,10 +153,46 @@ const useImpressaoStore = create((set, get) => ({
         return;
       }
 
+
+      set({
+        registrado: true,
+        login: dados.login,
+
+      })
+
+
     } catch (error) {
       alert("Erro ao conectar com o servidor.");
     }
+  },
+
+
+  cadastrarUsuario: async (nome, email) => {
+  try {
+    const resposta = await fetch(`${API}/auth/cadastroUsuario`, {
+      method: "PUT", // Alterado para PUT
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ nome, email }), // Enviamos apenas nome e email
+    });
+
+    const dados = await resposta.json();
+
+    if (!resposta.ok) {
+      alert(dados.erro);
+      return;
+    }
+
+    set({
+      cadastrado: true,
+      usuario: dados.usuario
+    });
+
+  } catch (error) {
+    alert("Erro ao conectar com o servidor.");
   }
+}
 
 })
 )

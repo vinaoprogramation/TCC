@@ -14,6 +14,7 @@ import Modelos from "./src/Telas/Modelos";
 import Perfil from "./src/Telas/Perfil";
 import Detalhes from "./src/Telas/Componentes/Modelos/Detalhes";
 import Registro from "./src/Telas/Registro";
+import Nome from "./src/Telas/Nome";
 
 
 const Stack = createNativeStackNavigator();
@@ -33,6 +34,11 @@ export default function App() {
         <Stack.Screen
           component={Registro} name="Registro"
         />
+
+        <Stack.Screen
+          component={Nome} name="Nome"
+        />
+
 
         <Stack.Screen
           component={HomeScreen} name="HomeScreen"

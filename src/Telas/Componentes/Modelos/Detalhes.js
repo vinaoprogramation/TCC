@@ -4,30 +4,16 @@ import { View, StyleSheet, Text, ScrollView, TouchableOpacity } from "react-nati
 
 import Excluir from "../../Componentes/Modelos/Excluir"
 
-
+import Sobre from "../Detalhes/Sobre";
 export default function Detalhes({route, navigation}){
     const {item} = route.params
     const id = item.id
-    return(
-        <ScrollView style={estilos.view}>
-            <View style={estilos.div}>
-                <Text style={estilos.texto}>{item.nome}</Text>
-                <Excluir
-                      id={id}
-                      navigation={navigation}
-                />  
-            </View>
-
-            <TouchableOpacity
-            onPress={() => {
-                navigation.navigate('Modelos')
-            }}
-            style={estilos.botao}
-            >
-                <Text style={estilos.texto}>Voltar</Text>
-            </TouchableOpacity>
-        </ScrollView>
-    )
+    return<>
+    <Sobre
+    navigation={navigation}
+    item={item}
+    />
+    </>
 };
 
 const estilos = StyleSheet.create({

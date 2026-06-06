@@ -16,11 +16,7 @@ export default function ListaImpressoes({ impressoes, logins, navigation }) {
     <View>      
       <Adicionar />
 
-      
-      
-      <TouchableOpacity style={estilos.botao} onPress={() => navigation.navigate('HomeScreen')}>
-        <Text style={estilos.texto}>Voltar</Text>
-      </TouchableOpacity>
+
     </View>
   );
 
