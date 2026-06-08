@@ -84,13 +84,13 @@ app.get('/impressao/:id', (req, res) => {
 
 /* login*/
 
-app.get('/login/:id', (req, res) => {
+app.get('/login/:email', (req, res) => {
 
-  const id = req.params.id;
+  const email = req.params.id;
 
-  const sql = "SELECT * FROM login WHERE id = ?";
+  const sql = "SELECT * FROM login WHERE email = ?";
 
-  conexao.query(sql, [id], (erro, resultado) => {
+  conexao.query(sql, [email], (erro, resultado) => {
     if (erro) {
       return res.status(500).json(erro);
     }

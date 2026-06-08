@@ -68,8 +68,33 @@ const useImpressaoStore = create((set, get) => ({
   },
 
 
+
+
+
   //Logins
-  carregarLogins: async () => {
+  carregarLogin: async (email) => {
+    const resposta = await fetch(`${API}/login/:email`);
+
+    if (!resposta.ok) {
+      console.log("Erro na requisição");
+      return;
+    }
+
+    const dados = await resposta.json();
+    set({ login: dados });
+  },
+
+
+
+
+
+
+
+
+
+
+
+    carregarLogins: async () => {
     const resposta = await fetch(`${API}/login`);
 
     if (!resposta.ok) {
