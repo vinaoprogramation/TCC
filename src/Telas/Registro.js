@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { View, Text, TouchableOpacity, TextInput, StyleSheet, Dimensions, ScrollView } from "react-native";
+import { View, Text, TouchableOpacity, TextInput, StyleSheet, Dimensions, ScrollView, Alert } from "react-native";
 
 const width = Dimensions.get('screen').width;
 const height = Dimensions.get('screen').height;
@@ -14,54 +14,100 @@ export default function Registro({ navigation }) {
 
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
+  const [valido, setValido] = useState(true);
+  const [tamanho, setTamanho] = useState(true)
 
-  // 1. Monitora o registro. Quando virar true, faz o login automático usando o estado local
+  const emailRegex = /^[a-z.]+@escola\.pr\.gov\.br$/;
+
+  const validarSenha = (input) => {
+    setSenha(input);
+    if (input.length < 5){
+      if (input.length === ""){
+        setTamanho(true)
+      }
+      else{
+        setTamanho(false)
+      }
+      
+    } else{
+      setTamanho(true)
+    }
+      
+  };
+
+
+  const validarEmail = (input) => {
+    setEmail(input);
+    if (input.trim() === "") {
+      setValido(true);
+    } else {
+      setValido(emailRegex.test(input));
+    }
+  };
+
   useEffect(() => {
     if (registrado && email && senha) {
       fazerLogin(email, senha);
     }
   }, [registrado]);
 
-  // 2. Monitora o login. Quando virar true, vai para a tela de Nome
   useEffect(() => {
     if (logado) {
       navigation.navigate('Nome');
     }
   }, [logado, navigation]);
 
+  const verificaCadastro = () => {
+    const emailLimpo = email.trim();
+    const senhaLimpa = senha.trim();
+
+    if (!emailLimpo || !senhaLimpa) {
+      Alert.alert("Erro", "Por favor, preencha todos os campos.");
+      return;
+    }
+
+    const formatoValido = emailRegex.test(emailLimpo);
+    if (!formatoValido) {
+      setValido(false);
+      Alert.alert("Erro", "O formato do e-mail digitado não é válido.");
+      return;
+    }
+
+    cadastrarLogin(emailLimpo, senhaLimpa);
+  };
+
   return (
     <ScrollView style={estilos.fundo}>
       <Text style={estilos.titulo}>Se Cadastre</Text>
-      
+
       <View style={estilos.inputs}>
         <TextInput
           placeholder="Email: exemplo@gmail.com"
           value={email}
-          onChangeText={setEmail}
-          style={estilos.input}
+          onChangeText={validarEmail}
+          style={[estilos.input, !valido && estilos.inputErro]} // Adiciona borda vermelha se inválido
           keyboardType="email-address"
           keyboardAppearance="dark"
+          autoCapitalize="none" // Evita que a primeira letra fique maiúscula automaticamente
+          autoCorrect={false}
         />
-
+        {!valido && <Text style={estilos.errorText}>Formato de e-mail inválido.</Text>}
+        
         <TextInput
           placeholder="Senha: senhaExemplo123"
           value={senha}
-          onChangeText={setSenha}
-          style={estilos.input}
-          secureTextEntry={true} // Oculta a senha por segurança
+          onChangeText={validarSenha}
+          style={[estilos.input, !tamanho && estilos.inputErro]}
+          secureTextEntry={true}
           keyboardAppearance="dark"
         />
+        {!tamanho && <Text style={estilos.errorText}>A senha deve conter no mínimo 5 caracteres.</Text>}
       </View>
 
-      <TouchableOpacity 
-        style={estilos.botaoCadastrar}
-        onPress={() => {
-          if (!email.trim() || !senha.trim()) {
-            alert("Faltam informações.");
-            return;
-          }
-          cadastrarLogin(email, senha);
-        }}
+      <TouchableOpacity
+        style={[estilos.botaoCadastrar, (!valido || !email || !senha) && estilos.botaoDesabilitado]}
+        onPress={verificaCadastro}
+        disabled={!valido} // Desabilita o clique se o formato estiver explicitamente errado
       >
         <Text style={estilos.textoEntrar}>Cadastrar-se</Text>
       </TouchableOpacity>
@@ -97,7 +143,12 @@ const estilos = StyleSheet.create({
     borderRadius: 10,
     marginVertical: 8,
     elevation: 5,
-    paddingHorizontal: 15
+    paddingHorizontal: 15,
+    borderWidth: 1,
+    borderColor: 'transparent'
+  },
+  inputErro: {
+    borderColor: 'red',
   },
   botaoCadastrar: {
     backgroundColor: 'white',
@@ -108,9 +159,19 @@ const estilos = StyleSheet.create({
     elevation: 2,
     marginTop: 20
   },
+  botaoDesabilitado: {
+    opacity: 0.6, // Dá um feedback visual de que o botão está bloqueado
+  },
   textoEntrar: {
     fontSize: 20,
     textAlign: 'center',
     fontWeight: 'bold'
-  }
+  },
+  errorText: { 
+    color: 'red', 
+    marginTop: -4, 
+    marginBottom: 4, 
+    marginLeft: 15,
+    fontSize: 14 
+  },
 });

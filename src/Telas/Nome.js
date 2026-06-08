@@ -17,7 +17,7 @@ export default function Nome({ navigation }) {
   // Quando o nome for salvo com sucesso no banco, joga para a Home
   useEffect(() => {
     if (cadastrado) {
-      navigation.navigate('HomeScreen'); // ⚠️ Garanta que esse nome bate com o seu App.js
+      navigation.navigate('AppInterno'); // ⚠️ Garanta que esse nome bate com o seu App.js
     }
   }, [cadastrado, navigation]);
 

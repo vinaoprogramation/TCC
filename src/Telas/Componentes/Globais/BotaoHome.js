@@ -11,7 +11,7 @@ export default function BotaoHome({navigation}){
     <TouchableOpacity 
     style={estilos.fundo}
     onPress={() => {
-      navigation.navigate('HomeScreen')
+      navigation.navigate('AppInterno')
     }}
     >
       <Image

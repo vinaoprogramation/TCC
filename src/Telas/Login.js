@@ -18,7 +18,7 @@ export default function Login({navigation}){
 
    useEffect(() => {
     if (logado) {
-      navigation.navigate('HomeScreen');
+      navigation.navigate('AppInterno');
     }
   }, [logado, navigation]);
 
