@@ -1,6 +1,8 @@
 import { create } from "zustand"
 import { API } from "../../servidor/api";
 
+import PuxaMenu from "../Telas/Componentes/Globais/PuxaMenu";
+
 const useImpressaoStore = create((set, get) => ({
 
   //Declarações do STATE
@@ -11,6 +13,9 @@ const useImpressaoStore = create((set, get) => ({
   logado: false,
   registrado: false,
   cadastrado: false,
+  carregado: false,
+
+  PuxaMenu: PuxaMenu,
 
   //Impressoes
   carregarImpressoes: async () => {
@@ -72,8 +77,8 @@ const useImpressaoStore = create((set, get) => ({
 
 
   //Logins
-  carregarLogin: async (email) => {
-    const resposta = await fetch(`${API}/login/:email`);
+  carregarLogin: async (id) => {
+    const resposta = await fetch(`${API}/login/${id}`);
 
     if (!resposta.ok) {
       console.log("Erro na requisição");
@@ -81,7 +86,10 @@ const useImpressaoStore = create((set, get) => ({
     }
 
     const dados = await resposta.json();
-    set({ login: dados });
+    set({ 
+      login: dados,
+      carregado: true,
+     });
   },
 
 
@@ -157,6 +165,7 @@ const useImpressaoStore = create((set, get) => ({
   },
 
 
+
   //Cadastro de Login
   cadastrarLogin: async (email, senha) => {
     try {
@@ -192,14 +201,21 @@ const useImpressaoStore = create((set, get) => ({
   },
 
 
-  cadastrarUsuario: async (nome, email) => {
+
+
+
+
+
+
+
+  cadastrarUsuario: async (nome, email, senha) => {
   try {
     const resposta = await fetch(`${API}/auth/cadastroUsuario`, {
       method: "PUT", // Alterado para PUT
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ nome, email }), // Enviamos apenas nome e email
+      body: JSON.stringify({ nome, email, senha }), // Enviamos apenas nome e email
     });
 
     const dados = await resposta.json();
@@ -211,7 +227,7 @@ const useImpressaoStore = create((set, get) => ({
 
     set({
       cadastrado: true,
-      usuario: dados.usuario
+      login: dados.login
     });
 
   } catch (error) {

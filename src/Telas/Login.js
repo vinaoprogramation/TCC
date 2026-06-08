@@ -12,15 +12,28 @@ import useImpressaoStore from "../store/useImpressaoStore";
 export default function Login({navigation}){
   const fazerLogin  = useImpressaoStore((state) => state.fazerLogin);
   const logado = useImpressaoStore((state) => state.logado);
+  const carregado = useImpressaoStore((state) => state.carregado);
+
+  const carregarLogin = useImpressaoStore((state) => state.carregarLogin);
+
+  const login = useImpressaoStore((state) => state.login)
+
+  const id = login?.id; 
 
   const [email, setEmail] = useState("")
   const [senha, setSenha] = useState("")
 
    useEffect(() => {
     if (logado) {
+      carregarLogin(id)
+    }
+  }, [logado]);
+
+  useEffect(() => {
+    if (carregado) {
       navigation.navigate('AppInterno');
     }
-  }, [logado, navigation]);
+  }, [carregado, navigation]);
 
   return(
     <ScrollView style={estilos.fundo}>

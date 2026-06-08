@@ -84,13 +84,13 @@ app.get('/impressao/:id', (req, res) => {
 
 /* login*/
 
-app.get('/login/:email', (req, res) => {
+app.get('/login/:id', (req, res) => {
 
-  const email = req.params.id;
+  const id = req.params.id;
 
-  const sql = "SELECT * FROM login WHERE email = ?";
+  const sql = "SELECT * FROM login WHERE id = ?";
 
-  conexao.query(sql, [email], (erro, resultado) => {
+  conexao.query(sql, [id], (erro, resultado) => {
     if (erro) {
       return res.status(500).json(erro);
     }
@@ -265,7 +265,8 @@ app.post("/auth/cadastro", async (req, res) => {
         mensagem: "Usuário cadastrado com sucesso.",
         login: {
           id: resultado.insertId, // Pega o ID gerado pelo banco
-          email: email
+          email: email,
+          senha
           // Dica: Não há necessidade de devolver a senha (mesmo criptografada) por aqui.
         }
       });
@@ -279,25 +280,24 @@ app.post("/auth/cadastro", async (req, res) => {
 
 
 
-// Alterado para PUT porque estamos atualizando um registro existente
+// Método que adiciona o nome ao Login
 app.put("/auth/cadastroUsuario", (req, res) => {
-  const { nome, email } = req.body; // Removemos a necessidade de receber a senha aqui
+  const { nome, email, senha } = req.body;
 
   if (!nome || !email) {
     return res.status(400).json({ erro: "Nome e email são obrigatórios." });
   }
 
-  // Atualiza o nome onde o e-mail já existir no banco
   const sql = "UPDATE login SET nome = ? WHERE email = ?";
   
-  conexao.query(sql, [nome, email], (err, resultado) => {
+  conexao.query(sql, [nome, email, senha], (err, resultado) => {
     if (err) {
       return res.status(500).json({ erro: "Erro ao atualizar o nome do usuário." });
     }
 
     return res.status(200).json({ 
       mensagem: "Nome cadastrado com sucesso.",
-      usuario: { nome, email }
+      login: { nome, email, senha }
     });
   });
 });
@@ -339,7 +339,7 @@ app.post("/auth/login", async (req, res) => {
         login: {
           id: login.id,
           email: login.email,
-          senha
+          senha: login.senha
         },
       });
     });

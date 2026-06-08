@@ -1,20 +1,29 @@
 import React from "react";
 import { Text, TouchableOpacity, StyleSheet, View } from "react-native";
+import useImpressaoStore from "../store/useImpressaoStore";
 
 export default function HomeScreen({ navigation }) {
-    return ( 
+
+    const PuxaMenu = useImpressaoStore((state) => state.PuxaMenu)
+
+    return <>
         <View style={estilos.fundo}> 
             <Text style={estilos.texto}>Bem-vindo à Home!</Text>
             <Text style={estilos.subtexto}>Arraste o dedo da esquerda para a direita para abrir o Menu.</Text>
             
             <TouchableOpacity 
                 style={estilos.botao}
-                onPress={() => navigation.navigate('Modelos')}
+                onPress={() => {
+                    navigation.navigate('Modelos')}
+                }
             >
                 <Text style={estilos.textoBotao}>Ver Modelos</Text>
             </TouchableOpacity>
+            
+            
         </View>
-    );
+        <PuxaMenu/>
+        </>;
 }
 
 const estilos = StyleSheet.create({

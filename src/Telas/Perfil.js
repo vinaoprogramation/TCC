@@ -9,6 +9,7 @@ import useImpressaoStore from "../store/useImpressaoStore";
 export default function Perfil({ navigation }) {
     const login = useImpressaoStore((state) => state.login)
     const usuario = useImpressaoStore((state) => state.usuario)
+    const PuxaMenu = useImpressaoStore((state) => state.PuxaMenu)
 
     const [imagem, setImagem] = useState(null);
 
@@ -40,9 +41,10 @@ export default function Perfil({ navigation }) {
             <Text style={estilos.titulo}>Perfil</Text>
             <Button title="Selecionar imagem da Galeria" onPress={pegarImagem} />
             {imagem && <Image source={{ uri: imagem }} style={estilos.imagem} />}
-            <Text>{usuario.nome}</Text>
-            <Text>{usuario.email}</Text>
+            <Text>{login.nome}</Text>
+            <Text>{login.email}</Text>
             <Text>{login.senha}</Text>
+            <PuxaMenu/>
         </ScrollView>
 
     )

@@ -13,6 +13,7 @@ export default function Nome({ navigation }) {
 
   // Captura o e-mail salvo na Store pelo login automático
   const email = login?.email; 
+  const senha = login?.senha; 
 
   // Quando o nome for salvo com sucesso no banco, joga para a Home
   useEffect(() => {
@@ -52,7 +53,7 @@ export default function Nome({ navigation }) {
           }
           
           // Dispara o PUT passando os dois parâmetros esperados pela sua Store atual
-          cadastrarUsuario(nome, email);
+          cadastrarUsuario(nome, email, senha);
         }}
       >
         <Text style={estilos.textoEntrar}>Confirmar</Text>

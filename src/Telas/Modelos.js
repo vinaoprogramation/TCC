@@ -8,6 +8,7 @@ export default function Modelos({ navigation, route }) {
     const carregarImpressoes = useImpressaoStore((state) => state.carregarImpressoes);
     const logins = useImpressaoStore((state) => state.logins);
     const carregarLogins = useImpressaoStore((state) => state.carregarLogins);
+    const PuxaMenu = useImpressaoStore((state) => state.PuxaMenu)
 
 
 
@@ -20,6 +21,7 @@ export default function Modelos({ navigation, route }) {
                 
     
              <ListaImpressoes impressoes={impressoes} logins={logins} navigation={navigation} />
+             <PuxaMenu/>
         
     </>
 }
